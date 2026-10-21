@@ -7,6 +7,8 @@ import { getPlatform } from './platform.js';
 
 /** Thời gian chờ FB render reel mới sau khi bấm next/prev. */
 const REEL_SWAP_WAIT_MS = 700;
+const REEL_SWAP_MAX_MS = 2500;
+const REEL_SWAP_POLL_MS = 150;
 const QUALITY_RECHECK_MS = 5000;
 
 /** Date.now an toàn (tránh lỗi nếu môi trường chặn). */
@@ -89,19 +91,28 @@ export function goToNextReel(reason) {
  * @returns {Promise<HTMLVideoElement|null>} null nếu không có nút / FB chưa đổi reel
  */
 export async function swapToAdjacentReel(dir, oldVideo) {
-  // Nền tảng tự điều hướng (YouTube trang xem: cùng <video> phát nội dung mới) → không swap
+  // Nền tảng tự điều hướng: true = cùng <video> phát nội dung mới (YouTube trang xem) → không swap;
+  // 'scrolled' = đã cuộn feed tới bài khác (TikTok khi nút ẩn) → chờ rồi lấy video mới như khi bấm nút.
   const navigate = getPlatform().navigate;
-  if (typeof navigate === 'function' && navigate(dir, oldVideo)) {
+  const navResult = typeof navigate === 'function' ? navigate(dir, oldVideo) : false;
+  if (navResult === true) {
     pipLog('reelSwap: platform navigate', { dir });
     return null;
   }
-  const btn = dir === 'next' ? findNextReelButton() : findPrevReelButton();
-  pipLog('reelSwap: click', { dir, foundBtn: !!btn });
-  if (!btn) return null;
-  btn.click();
+  if (navResult !== 'scrolled') {
+    const btn = dir === 'next' ? findNextReelButton() : findPrevReelButton();
+    pipLog('reelSwap: click', { dir, foundBtn: !!btn });
+    if (!btn) return null;
+    btn.click();
+  }
   await waitMs(REEL_SWAP_WAIT_MS);
-  // Nền tảng tái dùng CÙNG <video> (YouTube) → video trong PiP tự phát nội dung mới, không cần swap
-  const nv = findVisibleVideo();
+  // Feed tải bài kế chậm (TikTok/Douyin, mạng yếu) → hỏi lại tới REEL_SWAP_MAX_MS thay vì bỏ cuộc sau 700 ms.
+  // Nền tảng tái dùng CÙNG <video> (YouTube) → không bao giờ thấy video khác → hết hạn trả null, PiP tự phát nội dung mới.
+  let nv = findVisibleVideo();
+  for (let waited = REEL_SWAP_WAIT_MS; (!nv || nv === oldVideo) && waited < REEL_SWAP_MAX_MS; waited += REEL_SWAP_POLL_MS) {
+    await waitMs(REEL_SWAP_POLL_MS);
+    nv = findVisibleVideo();
+  }
   pipLog('reelSwap: after', { foundVideo: !!nv, sameAsOld: nv === oldVideo });
   return nv && nv !== oldVideo ? nv : null;
 }

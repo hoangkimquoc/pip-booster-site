@@ -10,6 +10,7 @@ import { t } from './i18n.js';
 import { pipLog } from './debug-log.js';
 import { calcQuickScore, quickScoreLabelKey } from './pip-score.js';
 import { parseEngagementStats } from './fb-adapter.js';
+import { getPlatform } from './platform.js';
 import { escapeHtml } from './toolbar-dom-helpers.js';
 
 const NO_SCORE_COLOR = '#6b7280';
@@ -35,9 +36,11 @@ export function buildScoreBadge(doc, reelContainer) {
 function displayScore(reelContainer, badge, breakdownEl) {
   const scoreVal = badge.querySelector('#score-val');
   try {
+    const platform = getPlatform();
     const cached = reelContainer && reelContainer.__quickScore;
-    const stats = (cached && cached.stats) || parseEngagementStats(reelContainer);
-    const { score, color } = calcQuickScore(stats);
+    const stats = (cached && cached.stats)
+      || (platform && typeof platform.getStats === 'function' ? platform.getStats(reelContainer) : parseEngagementStats(reelContainer));
+    const { score, color } = calcQuickScore(stats, platform && platform.scoreProfile);
     pipLog('PiP Score (đồng bộ chip)', { stats, score });
     if (!scoreVal) return;
 
@@ -71,6 +74,7 @@ function renderBreakdown(el, stats, score) {
   rows.push([t('bd_likes'), fmtCount(s.likes)]);
   rows.push([t('bd_comments'), fmtCount(s.comments)]);
   rows.push([t('bd_shares'), fmtCount(s.shares)]);
+  if (s.saves != null) rows.push([t('bd_saves'), fmtCount(s.saves)]);
 
   el.innerHTML = `
     <div class="bd-title">${escapeHtml(t('score_breakdown_title'))}</div>

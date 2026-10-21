@@ -6,8 +6,12 @@
 import { facebookPlatform } from './platform-facebook.js';
 import { youtubePlatform } from './platform-youtube.js';
 import { netflixPlatform } from './platform-netflix.js';
+import { tiktokPlatform } from './platform-tiktok.js';
+import { threadsPlatform } from './platform-threads.js';
+import { douyinPlatform } from './platform-douyin.js';
+import { xPlatform } from './platform-x.js';
 
-const PLATFORMS = [facebookPlatform, youtubePlatform, netflixPlatform];
+const PLATFORMS = [facebookPlatform, youtubePlatform, netflixPlatform, tiktokPlatform, threadsPlatform, douyinPlatform, xPlatform];
 let currentPlatform = null;
 
 /** Nền tảng của trang hiện tại (mặc định Facebook khi không xác định được, VD môi trường test). */

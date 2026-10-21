@@ -8,6 +8,7 @@
  */
 
 import { icons } from './icons.js';
+import { markUserPause } from './page-pause-guard.js';
 
 const FLASH_MS = 450;
 const FLASH_ICON_PX = 44;
@@ -44,6 +45,7 @@ export function enableTapToToggle(doc, video, listen, closeOpenMenus) {
       video.play().catch(() => {});
       showFlash(true);
     } else {
+      markUserPause(video);
       video.pause();
       showFlash(false);
     }

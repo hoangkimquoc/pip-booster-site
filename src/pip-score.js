@@ -15,6 +15,7 @@
  */
 
 import { scoreSentiment } from './sentiment-lexicon.js';
+import { calcProfileScore } from './score-profile.js';
 
 const RATE_THRESHOLDS = {
   // Tỉ lệ share "tốt" cho nội dung viral = 1% (1 share / 100 views)
@@ -212,10 +213,16 @@ function calcFromEngagementRatio({ likes, comments, shares }, commentItems = [])
  *  - KHÔNG views (reel FB không hiện view): chấm theo ĐỘ LỚN tuyệt đối like/comment/share.
  * Trả score=null nếu không có tín hiệu nào.
  *
- * @param {object} engStats - { views, likes, comments, shares }
+ * @param {object} engStats - { views, likes, comments, shares, saves? }
+ * @param {Array|object} [profile] - hồ sơ điểm neo theo phân vị nền tảng (tuỳ chọn)
  * @returns {{ score: number|null, label: string, color: string }}
  */
-export function calcQuickScore(engStats) {
+export function calcQuickScore(engStats, profile) {
+  if (profile) {
+    const { score } = calcProfileScore(engStats, profile);
+    return { score, label: getScoreLabel(score), color: getScoreColor(score) };
+  }
+
   const { views, likes, comments, shares } = engStats || {};
 
   if (likes == null && comments == null && shares == null) {

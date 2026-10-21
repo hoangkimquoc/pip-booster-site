@@ -24,6 +24,7 @@ import { enableTapToToggle } from './toolbar-tap-toggle.js';
 import { buildDownloadButton } from './toolbar-download-button.js';
 import { track } from './analytics.js';
 import { platformSupports } from './platform.js';
+import { markUserPause } from './page-pause-guard.js';
 import { seekVideo, setVideoRate } from './video-control.js';
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
@@ -163,7 +164,10 @@ function buildPlaybackButtons(doc, video, onNav, listen) {
   btnPlayPause.id = 'btn-playpause';
   btnPlayPause.addEventListener('click', () => {
     if (video.paused) video.play().catch(() => {});
-    else video.pause();
+    else {
+      markUserPause(video);
+      video.pause();
+    }
   });
   listen(video, 'play', () => { btnPlayPause.innerHTML = icons.pause(); });
   listen(video, 'pause', () => { btnPlayPause.innerHTML = icons.play(); });
