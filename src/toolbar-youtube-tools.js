@@ -77,6 +77,7 @@ export function buildYoutubeTools(doc, ctx) {
   // --- Phụ đề: tắt / chọn track ---
   const ccMenu = newMenu('yt-cc-menu');
   const btnCc = makeBtn(doc, icons.closedCaptioning(), t('captions'));
+  btnCc.classList.add('yt-cc');
   btnCc.addEventListener('click', (e) => {
     e.stopPropagation();
     track('yt_tool_used', { feature: 'captions' });

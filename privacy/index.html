@@ -19,23 +19,50 @@
       <a href="../#pricing">Pricing</a>
       <a href="../#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="https://buy.polar.sh/polar_cl_VhT8J2mt26Sa3eNY66IMgWEqcHpRyMsOtiOFi4Nu2Fy">Get PRO</a>
+    <a class="btn btn-sm" href="https://buy.polar.sh/polar_cl_t1AKPWGA1prLUj9D0BY3PZ0f3A66QwPWlFnjt3hqlEm">Get Plus</a>
   </div>
 </header>
 <main class="wrap narrow legal">
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: October 5, 2026</p>
+  <p class="muted">Last updated: December 2, 2026</p>
+
+  <h2>Who we are</h2>
+  <p>PiP Booster is made by <strong>Hoang Kim Quoc</strong>, an independent developer, who decides how the personal data described in this policy is used (the "controller"). Purchases are sold and processed by <strong>Polar</strong> (polar.sh), our merchant of record. Contact for privacy, data and refund requests: <strong><a href="mailto:smindtrader@gmail.com">smindtrader@gmail.com</a></strong>.</p>
 
   <p>PiP Booster ("the extension") is a Chrome extension that lets you watch videos from YouTube, Netflix, Facebook Reels, TikTok, X, Threads and Douyin in a floating Picture-in-Picture window or a full-screen cinema view, with the site's subtitles shown inside the window.</p>
 
   <h2>What stays on your device</h2>
   <p>On TikTok, X, Threads and Douyin the extension does nothing until you turn it on for that site from the extension popup; Chrome then asks you to allow access to that site only. You can remove the access at any time in Chrome's extension settings.</p>
-  <p>To provide its features, the extension reads parts of the supported page you are viewing: the video element, the subtitle or caption text the site is currently displaying, on Facebook, TikTok, X, Threads and Douyin the visible engagement counts (likes, comments, shares, views) for the viral score, and on Facebook the visible comments for the "Find movie" feature. The extension does not record, download or decrypt any video. <strong>This content is processed locally in your browser and is never sent to us or to any third party.</strong></p>
+  <p>To provide its features, the extension reads parts of the supported page you are viewing: the video element, the subtitle or caption text the site is currently displaying, on Facebook, TikTok, X, Threads and Douyin the visible engagement counts (likes, comments, shares, views) for the viral score, and on Facebook the visible comments for the "Find movie" feature. The extension does not record, download or decrypt any video. <strong>This content is processed locally in your browser and is never sent to us or to any third party, except the audio you choose to send with Live Translate (see below).</strong></p>
   <p>Your settings (language, toggles), license status, the playback speed you chose per YouTube channel and the floating-window size you prefer are stored in your browser's extension storage (<code>chrome.storage.local</code>).</p>
   <p>For the free 24-hour PRO trial, the extension stores only the trial start time in Chrome's sync storage (<code>chrome.storage.sync</code>), which Chrome syncs with your Google account. This keeps the trial from restarting on reinstall. It contains no other data.</p>
 
+  <h2>Live Translate (optional, paid, with a 5-minute free trial)</h2>
+  <p>Live Translate turns the speech in a video into subtitles in your language. It only runs after you agree in the extension and turn it on. While it runs, the extension sends the <strong>audio of the video you are watching</strong> to our relay server, hosted on <strong>Cloudflare</strong> (cloudflare.com), and from there to <strong>Soniox</strong> (soniox.com), the speech recognition and translation provider we use. The subtitles come back the same way and are shown in your browser.</p>
+  <ul>
+    <li><strong>Audio and subtitles are not stored.</strong> Our relay passes them through without saving or logging them. Under our data processing agreement with Soniox, Soniox processes the audio transiently, does not store audio or text by default (we do not turn storage on) and does not use your data to train or improve AI models.</li>
+    <li><strong>What Soniox receives:</strong> the audio, the languages you picked and a random session ID. We do not pass your email, license key or IP address to Soniox. Soniox keeps usage records without content (session ID, audio duration) for its billing.</li>
+    <li><strong>What our relay keeps:</strong> your Polar customer ID; the hours you bought, used and still have, with their expiry dates; your order and subscription IDs and their refund or chargeback status; the time you agreed to Live Translate and the version of the text you agreed to; and a list of your recent translation sessions (session ID, start time, time used, what the session cost us). It does not keep your email, your payment details, the audio or the subtitles. Each item is deleted automatically after a set time:
+      <ul>
+        <li>Translation sessions, operational alerts and per-session timing counters (totals only): <strong>30 days</strong>.</li>
+        <li>Expired hours and ended subscriptions: <strong>90 days</strong> after they expire or end.</li>
+        <li>Proof that you agreed (time and text version): <strong>400 days</strong> after your last Live Translate activity.</li>
+        <li>The link from an order to your customer ID (needed because a card dispute names only the order): <strong>460 days</strong>.</li>
+        <li>Payment notification IDs received from Polar: <strong>14 days</strong>.</li>
+        <li>Free 5-minute trial: a one-way hash of a random ID the extension creates on your device, a keyed one-way hash of your network address (for IPv6, of its /56 network), the seconds granted and used, the time you agreed and the text version: <strong>30 days</strong>, then all of it is deleted.</li>
+      </ul>
+    </li>
+    <li><strong>License key:</strong> to start a session the extension sends your license key to our relay, which checks it with Polar. The relay does not store the key itself. It keeps a one-way hash of it, together with your Polar customer ID, for up to 24 hours after the last successful check, so that a short Polar outage does not stop a session you paid for; a copy of the hash also stays in memory for up to 10 minutes.</li>
+    <li><strong>IP address and logs:</strong> the relay uses your IP address in memory to limit how often requests can be made, and does not save it. If you start the free trial, the relay keeps only a keyed one-way hash of your address (for IPv6, of its /56 network) for 30 days, to limit how many trials one network can take; checking whether a trial is available stores nothing; the address itself is not stored. We have turned off request logging for the relay, so your IP address, license key and session ticket are not kept in logs. Cloudflare processes your IP address to carry the connection, as our infrastructure provider.</li>
+    <li><strong>On your device:</strong> the extension stores the time you agreed, your language choices, text size and a random install ID (used only for the free trial) in your browser's extension storage. It does not save the subtitles. If anonymous usage statistics are on, Live Translate only adds events such as "plans screen viewed" or "upgrade clicked", never subtitles, video titles or URLs.</li>
+    <li><strong>Turning it off:</strong> use "Withdraw" in the extension popup at any time; the extension stops sending audio. Live Translate also stops sending audio when the video is paused, during ads, at playback speeds above 1.25x, after 30 seconds without sound and when your hours run out.</li>
+    <li><strong>Why we process it:</strong> to provide the translation you asked for and paid for. People speaking in a video can be heard in the audio; we process it only to make subtitles, do not store it and do not use it to identify anyone.</li>
+    <li><strong>Providers and where the data goes:</strong> our relay runs on Cloudflare's global network under Cloudflare's data processing addendum, which is part of its self-serve subscription agreement. Soniox Inc. processes the audio in the <strong>United States</strong> under a data processing agreement with us; transfers from the EU and the UK rely on the EU Standard Contractual Clauses (Commission Decision (EU) 2021/914, Module 2) and the UK Addendum. Polar handles payments as merchant of record under <a href="https://polar.sh/legal/privacy">its own privacy policy</a>.</li>
+    <li><strong>Your rights and deletion:</strong> you can ask for a copy of your data, a correction or deletion, or object to its use, by writing to <a href="mailto:smindtrader@gmail.com">smindtrader@gmail.com</a> from the email you used at checkout. On request we delete all Live Translate data our relay keeps about you and the emails you sent us. Hours not yet used are lost when we do. Polar keeps its own order records as merchant of record. You can also complain to the data protection authority where you live.</li>
+  </ul>
+
   <h2>Licensing (Polar)</h2>
-  <p>Purchases are processed by <strong>Polar</strong> (polar.sh), our merchant of record. We never see or store your payment details. When you activate a license key, the extension sends the key, our organization ID and a random device label to Polar's license API to activate and periodically (about once a day) re-validate the key. See <a href="https://polar.sh/legal/privacy">Polar's privacy policy</a>.</p>
+  <p>Purchases are processed by <strong>Polar</strong> (polar.sh), our merchant of record. We never see or store your payment details. When you activate a license key, the extension sends the key, our organization ID and a random device label to Polar's license API to activate and periodically (about once a day) re-validate the key. For Live Translate, the extension also sends the key to our relay, which checks it with Polar (see Live Translate). See <a href="https://polar.sh/legal/privacy">Polar's privacy policy</a>.</p>
 
   <h2>Sponsor segments on YouTube (SponsorBlock)</h2>
   <p>If "skip sponsor segments" is on (PRO), the extension looks up community-submitted sponsor segments from <strong>SponsorBlock</strong> (sponsor.ajay.app). To protect your privacy it sends only the <strong>first 4 characters of a SHA-256 hash</strong> of the video ID, never the video ID itself, your browsing history or any personal data. The matching video is picked out on your device. SponsorBlock is an independent open-source project: <a href="https://sponsor.ajay.app/">sponsor.ajay.app</a>. You can turn this off in the extension popup.</p>
@@ -50,13 +77,14 @@
     <li>We do not sell or share data.</li>
     <li>We do not use data for advertising or credit-worthiness purposes.</li>
     <li>We do not load or execute remote code.</li>
+    <li>We do not use audio or subtitles to train AI models, and Soniox may not either.</li>
   </ul>
 
   <h2>Data retention and deletion</h2>
-  <p>Uninstalling the extension deletes all locally stored data. Anonymous usage events are retained in PostHog for up to 12 months. To request deletion of events linked to your installation ID, open a support request.</p>
+  <p>Uninstalling the extension deletes all locally stored data. Anonymous usage events are retained in PostHog for up to 12 months. To request deletion of events linked to your installation ID, open a support request. Live Translate data is kept as described in the Live Translate section above.</p>
 
   <h2>Contact</h2>
-  <p><a href="https://github.com/hoangkimquoc/pip-booster-site/issues/new/choose">Open a support request</a>. For questions about an order, use the link in your Polar receipt email.</p>
+  <p>Email <strong><a href="mailto:smindtrader@gmail.com">smindtrader@gmail.com</a></strong> for privacy, data and refund requests (use the email you bought with; never send your license key in a public issue). For other questions, <a href="https://github.com/hoangkimquoc/pip-booster-site/issues/new/choose">open a support request</a>.</p>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">

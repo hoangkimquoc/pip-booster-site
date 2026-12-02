@@ -226,6 +226,55 @@ details p { margin: 12px 0 0; color: var(--muted); }
 .legal .muted { color: var(--muted); }
 .legal code { font-size: 14px; padding: 1px 6px; border-radius: 5px; background: var(--bg-alt); border: 1px solid var(--line); }
 
+/* ---------- Pricing 3 thẻ + dải Free, Live Translate (mockup hướng A, owner duyệt 02/12/2026) ---------- */
+.plans.three { grid-template-columns: repeat(3, 1fr); max-width: none; align-items: stretch; }
+.plan .price { margin-bottom: 4px; }
+.price-sub { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
+.plan .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; padding: 4px 12px 4px 9px; }
+.plan .badge svg { width: 14px; height: 14px; }
+.plan .tag { display: inline-block; align-self: flex-start; margin: 0 0 18px; font: 400 14px var(--mono); padding: 4px 10px; border-radius: 999px; color: var(--muted); background: var(--bg-alt); border: 1px solid var(--line); }
+.plan .btn { margin-top: auto; }
+.free-strip { display: flex; align-items: center; gap: 28px; margin-top: 18px; padding: 24px 28px; border-radius: 18px; }
+.free-strip h3 { margin: 0 0 4px; font: 400 14px var(--mono); color: var(--muted); }
+.free-strip p { font-size: 15.5px; margin: 0; color: var(--fg); }
+.free-strip .btn { flex-shrink: 0; }
+.fine-row { margin: 24px auto 0; max-width: 760px; font-size: 14px; color: var(--muted); text-align: center; }
+.checks { list-style: none; padding: 0; margin: 0 0 28px; }
+.checks li { padding: 8px 0 8px 28px; position: relative; font-size: 16px; color: var(--fg); }
+.checks li::before { content: ''; position: absolute; left: 2px; top: 15px; width: 11px; height: 6px;
+  border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.lt { display: grid; grid-template-columns: 1fr 1.08fr; gap: 52px; align-items: center; padding: 44px; border-radius: 26px; }
+.lt .label { color: var(--accent); }
+.lt h3 { font-size: 30px; line-height: 1.12; letter-spacing: -0.04em; margin: 12px 0 14px; }
+.lt .lead { font-size: 17px; max-width: none; }
+/* Ba bước dùng cùng ô icon nét mảnh như .card > svg, nối bằng vạch đứt */
+.lt-flow { display: flex; align-items: flex-start; gap: 10px; margin: 26px 0 22px; }
+.lt-step { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 400 14px var(--mono); color: var(--muted); }
+.lt-step svg { width: 24px; height: 24px; color: var(--accent); padding: 9px; box-sizing: content-box; border-radius: 11px; background: var(--accent-soft); }
+.lt-flow i { flex: 0 0 28px; margin-top: 21px; border-top: 1px dashed var(--line-2); }
+.lt .cta { margin-top: 6px; align-items: center; }
+.lt-from { font-size: 15px; color: var(--muted); }
+.lt-note { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.lt-art { position: relative; padding: 30px 0 22px; }
+.lt-art::before { content: ''; position: absolute; inset: -20px -30px; background: radial-gradient(360px 240px at 55% 50%, rgba(109,93,252,0.16), transparent 70%); pointer-events: none; }
+.lt-shot { position: relative; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 80px rgba(25,25,40,0.3), 0 0 0 1px rgba(0,0,0,0.08); }
+.lt-cap { position: relative; margin: 16px 0 0; font: 400 14px var(--mono); color: var(--dim); text-align: center; }
+@media (max-width: 960px) {
+  .plans.three { grid-template-columns: 1fr; }
+  .lt { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (max-width: 720px) {
+  .free-strip { flex-direction: column; align-items: stretch; gap: 16px; padding: 22px; }
+  .plans.three .plan.pro { order: -1; }
+  .plan { padding: 26px 22px; }
+  .lt { padding: 24px 20px; }
+  .lt h3 { font-size: 26px; }
+  .lt-art { padding-top: 34px; }
+  .lt-note { text-align: center; }
+  .lt .cta .btn { width: 100%; }
+  .lt-from { width: 100%; text-align: center; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1240px) { body { background: var(--bg); } .section::before, .section::after, .final::before, .final::after { display: none; } }
 @media (max-width: 960px) {

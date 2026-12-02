@@ -3,6 +3,8 @@
  * Chỉ là dữ liệu tĩnh — không tham chiếu document lúc import (test node chạy được).
  */
 
+import { LT_STYLES } from './lt-styles.js';
+
 /** CSS toolbar + layout — dùng cho PiP document và shadow root của Cinema. */
 export const PIP_STYLES = `
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -229,6 +231,36 @@ export const PIP_STYLES = `
     @keyframes pbTapFlash {
       0% { opacity: 0.95; transform: scale(0.85); }
       100% { opacity: 0; transform: scale(1.25); }
+    }
+
+    /* Gợi ý lần đầu "cuộn xuống để lướt" (toolbar-wheel-hint.js) — feed dọc */
+    .wheel-hint {
+      position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 14px 18px 12px; border-radius: 16px;
+      background: rgba(13,13,13,0.72); backdrop-filter: blur(6px);
+      border: 1px solid rgba(124,108,255,0.35); color: #fff;
+      pointer-events: none; z-index: 16;
+      animation: pbHintIn 0.3s ease-out both;
+    }
+    .wheel-hint.hide { opacity: 0; transition: opacity 0.3s ease; }
+    .wh-mouse {
+      width: 24px; height: 36px; border: 2px solid #fff; border-radius: 12px;
+      display: flex; justify-content: center; padding-top: 6px;
+    }
+    .wh-dot {
+      width: 4px; height: 8px; border-radius: 2px; background: #7c6cff;
+      animation: pbHintWheel 1.4s ease-in-out infinite;
+    }
+    .wh-chevrons { display: flex; flex-direction: column; align-items: center; color: #b3a9ff; }
+    .wh-chevrons svg { margin-top: -8px; animation: pbHintChevron 1.4s ease-in-out infinite; }
+    .wh-chevrons svg:last-child { animation-delay: 0.18s; }
+    .wh-label { font-size: 12px; font-weight: 500; white-space: nowrap; opacity: 0.92; }
+    @keyframes pbHintIn { from { opacity: 0; transform: translate(-50%, -40%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+    @keyframes pbHintWheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+    @keyframes pbHintChevron { 0%, 100% { opacity: 0.2; transform: translateY(-3px); } 50% { opacity: 1; transform: translateY(3px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .wheel-hint, .wh-dot, .wh-chevrons svg { animation: none; }
     }
 
     /* === Layout toolbar responsive (container query theo bề rộng toolbar) === */
@@ -504,6 +536,6 @@ export const PIP_STYLES = `
 /** Inject CSS vào document của PiP. */
 export function injectPipStyles(doc) {
   const style = doc.createElement('style');
-  style.textContent = PIP_STYLES;
+  style.textContent = PIP_STYLES + LT_STYLES;
   doc.head.appendChild(style);
 }

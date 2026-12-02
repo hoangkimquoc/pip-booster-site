@@ -38,6 +38,6 @@ export const facebookPlatform = {
   subtitles: null, // phụ đề FB nằm trong luồng/menu riêng (toolbar-reel-actions)
   features: {
     score: true, autoNext: true, skipAds: true, skipBoring: true,
-    reelActions: true, movieLookup: true, partLinks: true,
+    reelActions: true, movieLookup: true, partLinks: true, wheelNav: true,
   },
 };

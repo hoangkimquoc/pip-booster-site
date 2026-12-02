@@ -134,5 +134,6 @@ export const douyinPlatform = {
     reelActions: false,
     movieLookup: false,
     partLinks: false,
+    wheelNav: true,
   },
 };

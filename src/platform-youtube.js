@@ -81,5 +81,6 @@ export const youtubePlatform = {
     score: false, autoNext: true, skipAds: false, skipBoring: false,
     reelActions: false, movieLookup: false, partLinks: false,
     youtubeTools: true, sponsorSkip: true, channelSpeed: true,
+    liveTranslate: true, // captureStream có tiếng (spike S9a2); Netflix / tabCapture chưa làm
   },
 };

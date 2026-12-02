@@ -321,5 +321,6 @@ export const xPlatform = {
     reelActions: false,
     movieLookup: false,
     partLinks: false,
+    wheelNav: true,
   },
 };

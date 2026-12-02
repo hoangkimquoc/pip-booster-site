@@ -214,5 +214,6 @@ export const threadsPlatform = {
     reelActions: false,
     movieLookup: false,
     partLinks: false,
+    wheelNav: true,
   },
 };

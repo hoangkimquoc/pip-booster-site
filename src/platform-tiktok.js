@@ -168,5 +168,6 @@ export const tiktokPlatform = {
     reelActions: false,
     movieLookup: false,
     partLinks: false,
+    wheelNav: true,
   },
 };

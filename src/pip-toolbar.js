@@ -21,15 +21,19 @@ import { buildReelActionControls } from './toolbar-reel-actions.js';
 import { buildYoutubeTools } from './toolbar-youtube-tools.js';
 import { buildNetflixTools } from './toolbar-netflix-tools.js';
 import { enableTapToToggle } from './toolbar-tap-toggle.js';
+import { enableWheelNav, watchWheelNavSetting, wheelNavAllowedHere } from './toolbar-wheel-nav.js';
+import { maybeShowWheelHint } from './toolbar-wheel-hint.js';
+import { buildVolumeControl } from './toolbar-volume-control.js';
 import { buildDownloadButton } from './toolbar-download-button.js';
 import { track } from './analytics.js';
 import { platformSupports } from './platform.js';
 import { markUserPause } from './page-pause-guard.js';
 import { seekVideo, setVideoRate } from './video-control.js';
+import { buildLiveTranslate } from './lt-ui.js';
+import { ltAvailable } from './lt-config.js';
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
 const SEEK_STEP_S = 10;
-const UNMUTE_DEFAULT_VOLUME = 0.5;
 
 /** Preset tỉ lệ/size cửa sổ — bấm để resizeTo nhanh (khỏi kéo góc). */
 const SIZE_PRESETS = [
@@ -45,7 +49,7 @@ const SIZE_PRESETS = [
  * @param {{ isPro?: boolean, reelContainer?: Element, showSize?: boolean, onNav?: Function|null }} opts
  */
 export function buildToolbar(video, host, opts = {}) {
-  const { isPro = false, reelContainer = document.body, showSize = true, onNav = null } = opts;
+  const { isPro = false, reelContainer = document.body, showSize = true, onNav = null, liveTranslate = false } = opts;
   const doc = host.document;
   const lifetime = new AbortController();
   const listen = (target, type, fn, opts) => target.addEventListener(type, fn, { ...opts, signal: lifetime.signal });
@@ -70,7 +74,12 @@ export function buildToolbar(video, host, opts = {}) {
     toggleMenu(menu, btn);
   });
 
-  const playback = buildPlaybackButtons(doc, video, onNav, listen);
+  const nav = typeof onNav === 'function' ? (direction) => {
+    track('reel_navigated', { direction });
+    onNav(direction);
+  } : null;
+
+  const playback = buildPlaybackButtons(doc, video, nav, listen);
   const volume = buildVolumeControl(doc, video, listen);
   const speed = buildSpeedControl(doc, video, listen);
   const size = showSize ? buildSizeControl(doc, host) : null;
@@ -84,8 +93,11 @@ export function buildToolbar(video, host, opts = {}) {
   const siteTools = platformSupports('youtubeTools') ? buildYoutubeTools(doc, { video, closeMenus, listen, isPro })
     : platformSupports('netflixTools') ? buildNetflixTools(doc, { video, closeMenus, listen })
     : null;
+  // Live Translate: chỉ trong cửa sổ PiP, nền tảng đã đo bắt được âm thanh, bản build có relay
+  const lt = liveTranslate && platformSupports('liveTranslate') && ltAvailable()
+    ? buildLiveTranslate(doc, { video, toggleMenu, speedMenu: speed.menu }) : null;
 
-  menus.push(speed.menu, score && score.breakdownEl, reelActions && reelActions.ccMenu, ...(siteTools ? siteTools.menus : []));
+  menus.push(speed.menu, ...(lt ? lt.menus : []), score && score.breakdownEl, reelActions && reelActions.ccMenu, ...(siteTools ? siteTools.menus : []));
   bindMenu(speed.button, speed.menu);
   if (size) {
     menus.push(size.menu);
@@ -100,7 +112,7 @@ export function buildToolbar(video, host, opts = {}) {
 
   const row1 = makeRow(doc, [...playback, spacer(doc), volume, btnClose]);
   const row2 = makeRow(doc, [
-    speed.button, size && size.button, ...(reelActions ? reelActions.buttons : []), ...(siteTools ? siteTools.buttons : []),
+    ...placeAfterCaptions([speed.button, size && size.button, ...(reelActions ? reelActions.buttons : []), ...(siteTools ? siteTools.buttons : [])], lt && lt.button),
     spacer(doc), score && score.badge, download && download.button, movie && movie.button,
   ]);
 
@@ -119,10 +131,22 @@ export function buildToolbar(video, host, opts = {}) {
   };
   const tapFlash = enableTapToToggle(doc, video, listen, closeOpenMenus);
 
+  // Cuộn chuột = chuyển video (feed dọc) — chỉ khi có nav + nền tảng cho phép; công tắc trong popup
+  const wheelSetting = nav && wheelNavAllowedHere() ? watchWheelNavSetting() : null;
+  if (wheelSetting) {
+    toolbar._attachWheel = (wrapper) => {
+      enableWheelNav(wrapper, nav, { listen, isEnabled: wheelSetting.isEnabled });
+      maybeShowWheelHint(wrapper, { listen, isEnabled: wheelSetting.isEnabled });
+    };
+  }
+
   // Panel/menu nổi nằm ngoài toolbar (con trực tiếp của wrapper) để định vị tự do
   toolbar._overlays = [...menus, movie && movie.panel, tapFlash, ...(siteTools?.overlays || [])].filter(Boolean);
+  if (lt) toolbar._attachLt = (wrapper) => lt.attach(wrapper);
   toolbar._dispose = () => {
+    lt?.dispose();
     lifetime.abort();
+    wheelSetting?.dispose();
     download?.stop();
   };
   return toolbar;
@@ -135,6 +159,8 @@ export function buildToolbar(video, host, opts = {}) {
 export function attachToolbar(wrapper, toolbar) {
   wrapper.appendChild(toolbar);
   toolbar._overlays.forEach((el) => wrapper.appendChild(el));
+  toolbar._attachWheel?.(wrapper);
+  toolbar._attachLt?.(wrapper);
   return () => {
     toolbar._dispose();
     [toolbar, ...toolbar._overlays].forEach((el) => el.remove());
@@ -151,6 +177,15 @@ function spacer(doc) {
   return el;
 }
 
+/** Nút dịch đứng ngay sau nút phụ đề (.yt-cc) như mockup; không có nút phụ đề thì xuống cuối hàng. */
+function placeAfterCaptions(buttons, ltButton) {
+  if (!ltButton) return buttons;
+  const at = buttons.findIndex((b) => b && b.classList && b.classList.contains('yt-cc'));
+  const out = [...buttons];
+  out.splice(at < 0 ? out.length : at + 1, 0, ltButton);
+  return out;
+}
+
 function makeRow(doc, kids) {
   const row = doc.createElement('div');
   row.className = 'toolbar-row';
@@ -158,8 +193,8 @@ function makeRow(doc, kids) {
   return row;
 }
 
-/** [prev] · -10s · play/pause · +10s · [next] — prev/next chỉ khi có onNav. */
-function buildPlaybackButtons(doc, video, onNav, listen) {
+/** [prev] · -10s · play/pause · +10s · [next] — prev/next chỉ khi có nav. */
+function buildPlaybackButtons(doc, video, nav, listen) {
   const btnPlayPause = makeBtn(doc, video.paused ? icons.play() : icons.pause(), t('play_pause'));
   btnPlayPause.id = 'btn-playpause';
   btnPlayPause.addEventListener('click', () => {
@@ -182,53 +217,13 @@ function buildPlaybackButtons(doc, video, onNav, listen) {
     seekVideo(video, video.currentTime + SEEK_STEP_S);
   });
 
-  if (typeof onNav !== 'function') return [btnRewind, btnPlayPause, btnForward];
+  if (typeof nav !== 'function') return [btnRewind, btnPlayPause, btnForward];
 
   const btnPrev = makeBtn(doc, icons.skipBack(), t('prev_video'));
-  const nav = (direction) => {
-    track('reel_navigated', { direction });
-    onNav(direction);
-  };
   btnPrev.addEventListener('click', () => nav('prev'));
   const btnNext = makeBtn(doc, icons.skipForward(), t('next_video'));
   btnNext.addEventListener('click', () => nav('next'));
   return [btnPrev, btnRewind, btnPlayPause, btnForward, btnNext];
-}
-
-/** Nút tắt/bật tiếng + slider âm lượng. */
-function buildVolumeControl(doc, video, listen) {
-  const wrap = doc.createElement('div');
-  wrap.className = 'vol-wrap';
-  const btn = makeBtn(doc, video.muted ? icons.speakerSlash() : icons.speakerHigh(), t('volume'));
-  const slider = doc.createElement('input');
-  slider.type = 'range';
-  slider.min = '0';
-  slider.max = '1';
-  slider.step = '0.05';
-  slider.className = 'vol-slider';
-
-  const sync = () => {
-    const silent = video.muted || video.volume === 0;
-    btn.innerHTML = silent ? icons.speakerSlash() : icons.speakerHigh();
-    slider.value = String(video.muted ? 0 : video.volume);
-  };
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    video.muted = !video.muted;
-    if (!video.muted && video.volume === 0) video.volume = UNMUTE_DEFAULT_VOLUME;
-    sync();
-  });
-  slider.addEventListener('input', () => {
-    const v = parseFloat(slider.value);
-    video.volume = v;
-    video.muted = v === 0;
-    sync();
-  });
-  listen(video, 'volumechange', sync);
-  sync();
-
-  wrap.append(btn, slider);
-  return wrap;
 }
 
 /** Nút tốc độ (kèm nhãn tốc độ hiện tại) + menu chọn. */

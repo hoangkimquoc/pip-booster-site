@@ -10,12 +10,14 @@
  */
 
 import { STORAGE_KEYS } from './storage-keys.js';
+import { LT_MESSAGES } from './lt-strings.js';
 
 export const LOCALES = ['vi', 'en'];
 const LOCALE_STORAGE_KEY = STORAGE_KEYS.locale;
 
 const MESSAGES = {
   vi: {
+    ...LT_MESSAGES.vi,
     // Trigger
     trigger_title: 'Mở trong Picture-in-Picture (PiP Booster)',
     review_ask: 'Bạn thấy PiP Booster thế nào? Một đánh giá giúp mình rất nhiều.',
@@ -143,14 +145,15 @@ const MESSAGES = {
     plan_pro: '✦ PRO',
     msg_enter_key: 'Vui lòng nhập license key.',
     msg_success: 'Kích hoạt thành công! PRO đã được mở khóa.',
-    upgrade_btn: 'Mua PRO',
+    upgrade_btn: 'Mua Plus',
     plan_trial: 'Dùng thử PRO · còn {hours}h',
-    trial_active: 'Bạn đang dùng thử PRO miễn phí — còn {hours} giờ. Mua một lần để dùng mãi mãi.',
-    trial_ended: 'Hết thời gian dùng thử PRO. Mua một lần ($29) để mở khoá lại mãi mãi.',
+    trial_active: 'Bạn đang dùng thử PRO miễn phí — còn {hours} giờ. Plus $6,99/tháng hoặc $69/năm, gồm PRO + 12 giờ dịch.',
+    trial_ended: 'Hết thời gian dùng thử PRO. Plus ($6,99/tháng hoặc $69/năm) gồm PRO + 12 giờ dịch mỗi tháng.',
     have_key: 'Đã có key?',
     key_placeholder: 'Dán license key',
     license_valid_until: 'Hiệu lực đến {date}',
     license_lifetime: 'Vĩnh viễn',
+    license_plus_active: 'Plus · còn hiệu lực khi còn thuê bao',
     analytics_label: 'Gửi thống kê ẩn danh',
     health_not_running: 'PiP Booster chưa chạy trên tab này — hãy tải lại trang (F5).',
     quick_hide_label: 'Phím ẩn nhanh',
@@ -168,6 +171,8 @@ const MESSAGES = {
     yt_skip_sponsors_label: 'YouTube: bỏ qua đoạn tài trợ trong video',
     nf_auto_skip_label: 'Netflix: tự bỏ intro & sang tập kế',
     auto_pip_label: 'Tự mở cửa sổ nổi khi chuyển tab (beta)',
+    wheel_nav_label: 'Cuộn chuột để chuyển video',
+    wheel_hint: 'Cuộn xuống để lướt video tiếp',
     auto_next_label: 'Tự động chuyển video',
     skip_boring_label: 'Tự bỏ qua reel nhạt',
     site_access_off: 'PiP Booster đang tắt trên {name}',
@@ -204,6 +209,7 @@ const MESSAGES = {
     onboarding_trial_note: 'Bản cài mới có đủ tính năng PRO miễn phí 24 giờ. Không cần đăng ký, không cần thẻ.',
   },
   en: {
+    ...LT_MESSAGES.en,
     trigger_title: 'Open in Picture-in-Picture (PiP Booster)',
     review_ask: 'Enjoying PiP Booster? A quick rating helps a lot.',
     subs_pro_hint: 'Your 2-minute subtitle preview is over. Keep subtitles in the floating window with PRO — upgrade from the PiP Booster icon.',
@@ -324,14 +330,15 @@ const MESSAGES = {
     plan_pro: '✦ PRO',
     msg_enter_key: 'Please enter a license key.',
     msg_success: 'Activated! PRO unlocked.',
-    upgrade_btn: 'Get PRO',
+    upgrade_btn: 'Get Plus',
     plan_trial: 'PRO trial · {hours}h left',
-    trial_active: 'You are on a free PRO trial — {hours}h left. Buy once to keep PRO forever.',
-    trial_ended: 'Your PRO trial has ended. Buy once ($29) to unlock it forever.',
+    trial_active: 'You are on a free PRO trial — {hours}h left. Plus is $6.99/month or $69/year, with PRO + 12 h of translation.',
+    trial_ended: 'Your PRO trial has ended. Plus ($6.99/month or $69/year) includes PRO + 12 h of translation a month.',
     have_key: 'Already have a key?',
     key_placeholder: 'Paste your license key',
     license_valid_until: 'Valid until {date}',
     license_lifetime: 'Lifetime',
+    license_plus_active: 'Plus · active while subscribed',
     analytics_label: 'Share anonymous usage stats',
     health_not_running: "PiP Booster isn't running on this tab — reload the page (F5).",
     quick_hide_label: 'Quick hide key',
@@ -349,6 +356,8 @@ const MESSAGES = {
     yt_skip_sponsors_label: 'YouTube: skip sponsor segments',
     nf_auto_skip_label: 'Netflix: auto-skip intro & next episode',
     auto_pip_label: 'Auto-open floating player when switching tabs (beta)',
+    wheel_nav_label: 'Scroll to switch videos',
+    wheel_hint: 'Scroll down for the next video',
     auto_next_label: 'Auto-play next',
     skip_boring_label: 'Skip boring reels',
     site_access_off: 'PiP Booster is off on {name}',
